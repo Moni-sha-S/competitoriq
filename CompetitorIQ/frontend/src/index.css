@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #0a0f1e;
+  color: #e2e8f0;
+  font-family: "Inter", sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0f1e;
+}
+::-webkit-scrollbar-thumb {
+  background: #233150;
+  border-radius: 8px;
+}
+
+@layer components {
+  .glass {
+    @apply bg-panel/60 backdrop-blur-xl border border-border/60;
+  }
+
+  .glass-hover {
+    @apply transition-all duration-300 hover:border-cyan/40 hover:shadow-glow;
+  }
+
+  .kpi-number {
+    @apply font-mono font-semibold text-2xl md:text-3xl text-white tracking-tight;
+  }
+
+  .section-label {
+    @apply text-xs uppercase tracking-[0.2em] text-muted font-semibold;
+  }
+
+  .btn-primary {
+    @apply bg-cta-gradient text-base font-semibold px-6 py-3 rounded-xl shadow-glow hover:brightness-110 transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply glass px-6 py-3 rounded-xl font-semibold text-white glass-hover;
+  }
+
+  .live-dot {
+    @apply relative inline-flex h-2.5 w-2.5 rounded-full bg-success;
+  }
+
+  .live-dot::after {
+    content: "";
+    @apply absolute inset-0 rounded-full bg-success animate-pulseRing;
+  }
+}
